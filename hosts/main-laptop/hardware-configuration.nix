@@ -6,24 +6,24 @@
 {
   imports = [ ];
 
-  boot.initrd.availableKernelModules = [ "ata_piix" "mptspi" "uhci_hcd" "ehci_pci" "ahci" "sd_mod" "sr_mod" ];
+  boot.initrd.availableKernelModules = [ "ata_piix" "uhci_hcd" "ehci_pci" "ahci" "nvme" "sr_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/ac413043-bada-4e07-bbe4-8b5759571405";
+    { device = "/dev/disk/by-uuid/a81ee9a8-9a65-442d-bced-186162fe050b";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/D2E1-1857";
+    { device = "/dev/disk/by-uuid/E7FE-D5EF";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/f67b0f5a-66a8-42aa-9ec3-8ca42d6f3f57"; }
+    [ { device = "/dev/disk/by-uuid/9226993b-a288-4edc-bd84-4eccabacf227"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
