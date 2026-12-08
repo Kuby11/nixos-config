@@ -1,7 +1,5 @@
 { config, inputs, lib, pkgs, ... }:
 let
-  inherit (pkgs.stdenv.hostPlatform) system;
-  upstreamPackage = inputs.serpantinum.packages.${system}.default;
   shellConfig = pkgs.replaceVars ./niri/niri.kdl {
     serpantinum = lib.getExe config.programs.serpantinum.package;
   };
@@ -19,11 +17,6 @@ in
 
   programs.serpantinum = {
     enable = true;
-    package = upstreamPackage.overrideAttrs (old: {
-      postInstall = (old.postInstall or "") + ''
-        install -m644 ${./launcher/Launcher.qml} "$out/share/serpantinum/quickshell/launcher/Launcher.qml"
-      '';
-    });
     systemd.enable = true;
     # Bar attachment overrides the OSD's screen position on solid and fill bars.
     settings.osd.attachToBar = false;
