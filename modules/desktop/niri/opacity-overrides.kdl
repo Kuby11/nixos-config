@@ -1,0 +1,19 @@
+// Rebuild to apply changes here. Edit ~/.config/niri/opacity-overrides.kdl for live changes.
+// Run `niri msg pick-window` to find an app ID or title.
+// Add title="^Writing$" to the same match line to match only a window with that title.
+window-rule {
+    match app-id="^ski-file-manager$"
+    match app-id="^kitty$"
+    match app-id="(?i)^(vlc|org[.]videolan[.]VLC)$"
+    opacity 1.0
+}
+
+// The apps provide their own translucent backgrounds.
+window-rule {
+    match app-id="^org[.]gnome[.](Loupe|Showtime)$"
+    match app-id="^dev[.]zed[.]Zed$"
+    opacity 1.0
+    background-effect {
+        blur true
+    }
+}

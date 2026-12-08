@@ -1,0 +1,16 @@
+layer-rule {
+    match namespace="^wallpaper-overview$"
+    place-within-backdrop true
+}
+
+binds {
+    Mod+D { spawn "@serpantinum@" "msg" "toggle" "launcher"; }
+    Mod+I { spawn "@serpantinum@" "msg" "toggle" "guide"; }
+    Mod+A hotkey-overlay-title="System controls" { spawn "@serpantinum@" "msg" "toggle" "system"; }
+    Mod+Shift+V hotkey-overlay-title="Volume" { spawn "@serpantinum@" "msg" "toggle" "volume"; }
+    Mod+M hotkey-overlay-title="Music" { spawn "@serpantinum@" "msg" "toggle" "music"; }
+    Mod+C hotkey-overlay-title="Calendar" { spawn "@serpantinum@" "msg" "toggle" "calendar"; }
+    Mod+N hotkey-overlay-title="Network" { spawn "@serpantinum@" "msg" "toggle" "network" "wifi"; }
+    Mod+S hotkey-overlay-title="System monitor" { spawn "@serpantinum@" "ipc" "call" "floating" "showSystemUsage"; }
+    Mod+Escape { spawn "@serpantinum@" "lock"; }
+}

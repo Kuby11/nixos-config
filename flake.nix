@@ -3,30 +3,29 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # qylock = {
-    #   url = "github:Darkkal44/qylock";
-    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
-    # };
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
+    serpantinum = {
+      url = "github:ilyamiro/serpantinum";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    serpantinum = {
-      url = "github:ilyamiro/serpantinum";
+    tux-manager = {
+      url = "github:benapetr/TuxManager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -36,30 +35,14 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    serpantinum,
-    ...
-  }@inputs:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages."${system}";
-    in
-  {
-    nixosConfigurations.main-laptop = nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs;
-        inherit serpantinum;
-        # inherit qylock;
+  outputs =
+    inputs@{ nixpkgs, ... }:
+    {
+      nixosModules.nvidia = ./modules/services/nvidia.nix;
+
+      nixosConfigurations.main-laptop = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/main-laptop/configuration.nix ];
       };
-      modules = [
-        ./hosts/main-laptop/configuration.nix
-        serpantinum.nixosModules.default
-        home-manager.nixosModules.home-manager
-        # qylock.nixosModules.default
-      ];
     };
-  };
 }

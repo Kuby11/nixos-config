@@ -5,7 +5,7 @@
     "color": {
       "1": "light_blue",
     },
-    "source": "/etc/nixos/modules/services/fastfetch/logo.txt",
+    "source": "@logo@",
   },
   "display": {
     "separator": " ",

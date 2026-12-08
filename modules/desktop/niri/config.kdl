@@ -1,7 +1,5 @@
 prefer-no-csd
 
-spawn-at-startup "serpantinum"
-
 blur {
     passes 3
     offset 4
@@ -14,33 +12,6 @@ window-rule {
     clip-to-geometry true
 }
 
-window-rule {
-    match app-id="^kitty$"
-    clip-to-geometry true
-    opacity 0.65
-    background-effect {
-        blur true
-    }
-}
-
-window-rule {
-    match app-id="^nautilus$"
-    clip-to-geometry true
-    opacity 0.65
-    background-effect {
-        blur true
-    }
-}
-
-layer-rule {
-    match namespace="^launcher$"
-
-    opacity 0.65
-    background-effect {
-        blur true
-    }
-}
-
 layout {
 
     border {
@@ -49,7 +20,7 @@ layout {
     }
 
     focus-ring {
-        width 1.0
+        width 2.0
         inactive-color "#00000000"
         active-color "#0080FE"
     }
@@ -58,7 +29,8 @@ layout {
 input {
     keyboard {
         xkb {
-            layout "us,ru"
+            layout "us,ru,ge"
+            options "grp:lalt_lshift_toggle"
         }
     }
     touchpad {
@@ -66,16 +38,10 @@ input {
     }
 }
 
-output "Virtual-1" {
-    mode "1920x1080@60"
-    scale 1.0
-}
-
 binds {
     Mod+Return { spawn "kitty"; }
-    Mod+D { spawn "serpantinum" "msg" "toggle" "launcher"; }
-    Mod+I { spawn "serpantinum" "msg" "toggle" "guide"; }
-    Mod+Shift+E { spawn "wlogout"; }
+    Mod+Shift+D { spawn "fuzzel"; }
+    Mod+E { spawn "ski"; }
 
     // Управление окнами
     Mod+Q { close-window; }
@@ -107,6 +73,9 @@ binds {
     Mod+Shift+L { move-column-right; }
     Mod+Shift+J { move-window-down; }
     Mod+Shift+K { move-window-up; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
 
     // Размер колонки/окна
     Mod+R { switch-preset-column-width; }
